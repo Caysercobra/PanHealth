@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy Policy — Whoop Personal Sync</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         max-width: 640px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.4rem; }
+  h2 { font-size: 1.05rem; margin-top: 2rem; }
+  code { background: #f2f2f2; padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 0.9em; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #666; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy — Whoop Personal Sync</h1>
+<p><em>Last updated: 2026-08-24</em></p>
+
+<p>
+  This application ("Whoop Personal Sync") is a personal, non-commercial automation
+  built by a single developer for their own use. It is not a public product,
+  it is not distributed to other users, and no one other than the developer
+  authorizes it against their Whoop account.
+</p>
+
+<h2>What data it accesses</h2>
+<p>
+  Using the Whoop API v2 (OAuth 2.0), this application reads the developer's
+  own Whoop data only:
+</p>
+<ul>
+  <li>Recovery scores (HRV, resting heart rate, SpO2, skin temperature)</li>
+  <li>Sleep data (stages, performance, efficiency, consistency)</li>
+  <li>Workout data (strain, heart rate, calories, zone durations)</li>
+  <li>Physiological cycle data (daily strain, average/max heart rate)</li>
+</ul>
+
+<h2>What it does with the data</h2>
+<p>
+  Data is copied into a private Google Sheet owned by the developer, for
+  personal analysis. It is not shared with, sold to, or made accessible to
+  any third party. It is not used for advertising, profiling, or any
+  purpose other than the developer's own personal record-keeping.
+</p>
+
+<h2>Where it runs</h2>
+<p>
+  The sync runs as a scheduled job on GitHub Actions, under the developer's
+  own GitHub account and repository. There is no public-facing server, no
+  webhook endpoint, and no third party has access to the credentials or
+  the resulting data.
+</p>
+
+<h2>Data retention and deletion</h2>
+<p>
+  Data persists only in the developer's private Google Sheet for as long as
+  they choose to keep it. Deleting the Sheet or revoking the app's access
+  from the
+  <a href="https://developer-dashboard.whoop.com/">Whoop developer dashboard</a>
+  removes all further access. OAuth tokens are stored only as encrypted
+  GitHub Actions secrets on the developer's own repository.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions about this application or its data handling can be directed to
+  the developer at <a href="mailto:farroni.e@gmail.com">farroni.e@gmail.com</a>.
+</p>
+
+<footer>
+  Source code: this policy documents a private, single-user integration and
+  is not a general product privacy policy.
+</footer>
+
+</body>
+</html>
