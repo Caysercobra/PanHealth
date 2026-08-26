@@ -52,7 +52,7 @@ class WhoopClient:
                 "refresh_token": self._refresh_token_sent,
                 "client_id": self._client_id,
                 "client_secret": self._client_secret,
-                "scope": config.WHOOP_SCOPE,
+                "scope": config.WHOOP_REFRESH_SCOPE,
             },
             headers={"Content-Type": "application/x-www-form-urlencoded"},
             timeout=30,

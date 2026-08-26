@@ -47,7 +47,13 @@ def _optional_env(name: str, default: str = "") -> str:
 # ---------------------------------------------------------------------------
 WHOOP_TOKEN_URL = "https://api.prod.whoop.com/oauth/oauth2/token"
 WHOOP_API_BASE = "https://api.prod.whoop.com/developer"
+# Full scope list, requested once at the authorization step (see scripts/bootstrap_oauth.py).
 WHOOP_SCOPE = "offline read:recovery read:cycles read:sleep read:workout"
+
+# Whoop's documented refresh_token grant example sends scope="offline" only,
+# not the full list requested at authorization time. Sending the full list
+# here produced HTTP 400 invalid_request against the real API.
+WHOOP_REFRESH_SCOPE = "offline"
 
 # Verified against https://api.prod.whoop.com/developer/doc/openapi.json
 WHOOP_RECOVERY_PATH = "/v2/recovery"
