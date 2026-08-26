@@ -61,7 +61,7 @@ class WhoopClient:
             # Body on a failed token grant is {"error": ..., "error_description": ...} --
             # no token/secret values in it, safe to surface for diagnostics.
             raise WhoopAuthError(
-                f"Whoop token refresh failed: HTTP {resp.status_code} {resp.reason} -- {resp.text[:300]}"
+                f"Whoop token refresh failed: HTTP {resp.status_code} {resp.reason} -- {resp.text[:1000]}"
             )
         data = resp.json()
         self._access_token = data["access_token"]
