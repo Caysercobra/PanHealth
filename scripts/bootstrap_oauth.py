@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import os
 import secrets
+import shutil
+import subprocess
 import sys
 import threading
 import urllib.parse
@@ -116,10 +118,49 @@ def main() -> int:
         )
         return 1
 
-    print("\nSuccess. Initial refresh token (copy this into the WHOOP_REFRESH_TOKEN secret):\n")
+    print(f"\nSuccess. Refresh token obtained ({len(refresh_token)} chars).")
+
+    gh_repo = os.environ.get("GH_REPO") or _infer_repo_from_git()
+    if shutil.which("gh") and gh_repo:
+        print(f"Setting WHOOP_REFRESH_TOKEN on {gh_repo} via `gh secret set` (piped, no manual paste)...")
+        try:
+            subprocess.run(
+                ["gh", "secret", "set", "WHOOP_REFRESH_TOKEN", "--repo", gh_repo],
+                input=refresh_token,
+                text=True,
+                check=True,
+                capture_output=True,
+            )
+            print("Done -- WHOOP_REFRESH_TOKEN secret updated directly, no copy-paste involved.")
+            return 0
+        except subprocess.CalledProcessError as exc:
+            print(f"WARNING: gh secret set failed ({exc.stderr.strip()}); falling back to manual copy.", file=sys.stderr)
+
+    print(
+        "\ngh CLI not available/repo not detected -- copy this value into the "
+        "WHOOP_REFRESH_TOKEN secret yourself (avoid manual retyping across a "
+        "wrapped terminal line; select-and-copy the whole line):\n"
+    )
     print(refresh_token)
     print("\nDo not commit this value or paste it anywhere other than the GitHub secret.")
     return 0
+
+
+def _infer_repo_from_git() -> str | None:
+    try:
+        url = subprocess.run(
+            ["git", "config", "--get", "remote.origin.url"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except subprocess.CalledProcessError:
+        return None
+    # Handles both git@github.com:owner/repo.git and https://github.com/owner/repo.git
+    url = url.removesuffix(".git")
+    if url.startswith("git@github.com:"):
+        return url.removeprefix("git@github.com:")
+    if "github.com/" in url:
+        return url.split("github.com/", 1)[1]
+    return None
 
 
 if __name__ == "__main__":
