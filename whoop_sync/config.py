@@ -32,6 +32,12 @@ def parse_iso_millis(value: str) -> "_dt.datetime | None":
 
 def _require_env(name: str) -> str:
     value = os.environ.get(name)
+    if value is not None:
+        # A trailing newline/space is easy to pick up when a secret is
+        # copy-pasted or piped in (e.g. via `gh secret set NAME < file`),
+        # and Whoop's token endpoint rejects it outright rather than
+        # trimming it server-side.
+        value = value.strip()
     if not value:
         print(f"FATAL: required environment variable {name} is not set", file=sys.stderr)
         sys.exit(1)
