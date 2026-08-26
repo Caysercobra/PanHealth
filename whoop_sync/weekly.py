@@ -115,23 +115,17 @@ def compute_week_stats(
     week_cycles = [c for c in cycles if _in_window(c["start"], week_start, week_end)]
 
     recovery_scores = [v for v in (_to_float(r["recovery_score"]) for r in week_recovery) if v is not None]
-    hrv_values = [v for v in (_to_float(r["hrv_rmssd_milli"]) for r in week_recovery) if v is not None]
+    hrv_values = [v for v in (_to_float(r["hrv_rmssd_ms"]) for r in week_recovery) if v is not None]
     rhr_values = [v for v in (_to_float(r["resting_heart_rate"]) for r in week_recovery) if v is not None]
 
-    sleep_hours = [
-        v / 3_600_000
-        for v in (_to_float(r["total_in_bed_time_milli"]) for r in week_sleep)
-        if v is not None
-    ]
+    sleep_hours = [v for v in (_to_float(r["total_in_bed_time_hours"]) for r in week_sleep) if v is not None]
     sleep_perf = [v for v in (_to_float(r["sleep_performance_percentage"]) for r in week_sleep) if v is not None]
     sleep_debt_hours = [
-        v / 3_600_000
-        for v in (_to_float(r["need_from_sleep_debt_milli"]) for r in week_sleep)
-        if v is not None
+        v for v in (_to_float(r["need_from_sleep_debt_hours"]) for r in week_sleep) if v is not None
     ]
 
     strain_values = [v for v in (_to_float(c["strain"]) for c in week_cycles) if v is not None]
-    workout_kj = [v for v in (_to_float(w["kilojoule"]) for w in week_workouts) if v is not None]
+    workout_calories = [v for v in (_to_float(w["calories"]) for w in week_workouts) if v is not None]
 
     stats: dict[str, Any] = {
         "week_start": week_start.isoformat(),
@@ -149,7 +143,7 @@ def compute_week_stats(
         "strain_mean": _mean(strain_values),
         "strain_total": round(sum(strain_values), 2) if strain_values else "",
         "workout_count": len(week_workouts),
-        "workout_kj_total": round(sum(workout_kj), 2) if workout_kj else "",
+        "workout_calories_total": round(sum(workout_calories)) if workout_calories else "",
     }
 
     prior_start, prior_end = week_start - dt.timedelta(days=7), week_start - dt.timedelta(days=1)
@@ -162,11 +156,9 @@ def compute_week_stats(
         return round(cur - statistics.mean(prior_values), 2)
 
     prior_recovery_scores = [v for v in (_to_float(r["recovery_score"]) for r in prior_recovery) if v is not None]
-    prior_hrv = [v for v in (_to_float(r["hrv_rmssd_milli"]) for r in prior_recovery) if v is not None]
+    prior_hrv = [v for v in (_to_float(r["hrv_rmssd_ms"]) for r in prior_recovery) if v is not None]
     prior_sleep_hours = [
-        v / 3_600_000
-        for v in (_to_float(r["total_in_bed_time_milli"]) for r in prior_sleep)
-        if v is not None
+        v for v in (_to_float(r["total_in_bed_time_hours"]) for r in prior_sleep) if v is not None
     ]
 
     stats["recovery_delta_vs_prior_week"] = _delta(stats["recovery_mean"], prior_recovery_scores)
